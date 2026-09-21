@@ -4,6 +4,8 @@
 //------------------------------------------------------------
 
 using System;
+using System.Collections.Generic;
+using Newtonsoft.Json.Linq;
 
 namespace UGS.Save
 {
@@ -36,7 +38,62 @@ namespace UGS.Save
         /// <summary>
         /// 存档格式
         /// </summary>
-        public SaveFormat SaveFormat;      /// <summary>
+        public SaveFormat SaveFormat;
+
+        public Dictionary<string, JToken> CustomData = new Dictionary<string, JToken>();
+
+        public void SetCustomData<T>(string key, T value)
+        {
+            if (string.IsNullOrEmpty(key))
+            {
+                throw new ArgumentException("key不能为空", nameof(key));
+            }
+
+            CustomData ??= new Dictionary<string, JToken>();
+            CustomData[key] = value == null ? JValue.CreateNull() : JToken.FromObject(value);
+        }
+
+        public bool TryGetCustomData<T>(string key, out T value)
+        {
+            value = default;
+
+            if (string.IsNullOrEmpty(key) || CustomData == null)
+            {
+                return false;
+            }
+
+            if (!CustomData.TryGetValue(key, out JToken token) || token == null || token.Type == JTokenType.Null)
+            {
+                return false;
+            }
+
+            try
+            {
+                value = token.ToObject<T>();
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public bool RemoveCustomData(string key)
+        {
+            if (string.IsNullOrEmpty(key) || CustomData == null)
+            {
+                return false;
+            }
+
+            return CustomData.Remove(key);
+        }
+
+        public void ClearCustomData()
+        {
+            CustomData?.Clear();
+        }
+
+        /// <summary>
         /// 创建时间
         /// </summary>
         public DateTime CreationTime;
