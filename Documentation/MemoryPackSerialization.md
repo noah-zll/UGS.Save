@@ -75,7 +75,7 @@ PlayerData loadedData = SaveManager.LoadGame<PlayerData>("save1");
 
 ## 示例
 
-请参考 `Scripts/Runtime/Examples/MemoryPackSaveExample.cs` 文件，了解完整的使用示例。
+请参考 `Samples~/Demo/Scripts/MemoryPackSaveExample.cs` 文件，了解完整的使用示例（通过 Package Manager 导入 “UGS.Save Demo” 示例后可见）。
 
 ## 限制
 

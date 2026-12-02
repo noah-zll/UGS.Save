@@ -3,7 +3,7 @@
   "displayName": "UGS.Save",
   "category": "UGS",
   "description": "A flexible save system for Unity games that supports various data structures and formats.",
-  "version": "1.0.0",
+  "version": "1.4.1",
   "unity": "2019.4",
   "keywords": [
     "Save",
@@ -13,12 +13,19 @@
   ],
   "author": {
     "name": "Noah",
-    "email": "support@ugs.com",
-    "url": "https://ugs.com/"
+    "email": "noah-zhou@qq.com",
+    "url": "https://github.com/noah-zll?tab=repositories"
   },
   "dependencies": {
     "com.unity.nuget.newtonsoft-json": "3.2.1"
   },
+  "samples": [
+    {
+      "displayName": "UGS.Save Demo",
+      "description": "Basic, Protobuf and MemoryPack usage examples (scripts + prefabs).",
+      "path": "Samples~/Demo"
+    }
+  ],
   "repository": {
     "type": "git",
     "url": "git@github.com/ugs/UGS.Save.git"
